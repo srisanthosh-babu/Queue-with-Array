@@ -9,6 +9,7 @@ typedef struct queue{
     int front;
     int rear;
     int size;
+    int capacity;
 }Queue;
 
 bool isEmpty(Queue*);
@@ -17,6 +18,6 @@ Queue*createQueue(int);
 void enqueue(Queue*,int);
 void dequeue(Queue*);
 void displayQueue(Queue*);
-void deleteQueue(Queue**);
+void deleteQueue(Queue*);
 
 #endif

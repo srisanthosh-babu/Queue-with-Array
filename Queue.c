@@ -1,11 +1,11 @@
 #include"header.h"
 
 bool isEmpty(Queue*queue){
-    return queue->front==-1;
+    return queue->size==0;
 }
 
 bool isFull(Queue*queue){
-    return queue->front==queue->size-1;
+    return queue->size==queue->capacity;
 }
 
 Queue*createQueue(int size){
@@ -16,15 +16,17 @@ Queue*createQueue(int size){
     }
     queue->QueueArr=(int*)malloc(size*sizeof(int));
     if(queue->QueueArr==NULL){
+        free(queue);
         printf("\nMemory allocation failed\n");
         return NULL;
     }
     for(int i=0;i<size;i++){
         queue->QueueArr[i]=0;
     }
-    queue->front=-1;
+    queue->front=0;
     queue->rear=-1;
-    queue->size=size;
+    queue->size=0;
+    queue->capacity=size;
     return queue;
 }
 
@@ -33,10 +35,9 @@ void enqueue(Queue*queue,int data){
         printf("\nQueue Overflow\n");
         return;
     }
-    if(queue->front==-1){
-        queue->rear++;
-    }
-    queue->QueueArr[++(queue->front)]=data;
+    queue->rear=(queue->rear+1)%(queue->capacity);
+    queue->QueueArr[queue->rear]=data;
+    queue->size++;
     printf("\nData %d added to the queue\n",data);    
 }
 
@@ -45,32 +46,21 @@ void dequeue(Queue*queue){
         printf("\nQueue Underflow\n");
         return;
     }
-    if(queue->front==queue->rear){
-        printf("\nElement Popped: %d\n",queue->QueueArr[queue->rear]);
-        queue->QueueArr[queue->rear]=0;
-        queue->front=-1;
-        queue->rear=-1;
-        return;
-    }
-    printf("\nElement Popped: %d\n",queue->QueueArr[queue->rear]);
-    queue->QueueArr[queue->rear]=0;
-    queue->rear++;
+    printf("\nElement Popped: %d\n",queue->QueueArr[queue->front]);
+    queue->front=(queue->front+1) % (queue->capacity);
+    queue->size--;
 }
 
 void displayQueue(Queue*queue){
-    if(isEmpty(queue)){
-        printf("\nQueue is empty\n");
-        return;
-    }
     printf("\nQueue Elements:\n");
-    for(int i=queue->rear;i<=queue->front;i++){
-        printf("\n%d\n",queue->QueueArr[i]);
+    for(int i=0;i<queue->size;i++){
+        printf("\n%d\n",queue->QueueArr[(queue->front+i)%(queue->capacity)]);
     }
 }
 
-void deleteQueue(Queue**queue){
-    free((*queue)->QueueArr);
-    // free(*queue);
+void deleteQueue(Queue*queue){
+    free(queue->QueueArr);
+    free(queue);
     printf("\nQueue memory freed\n");
 }
 

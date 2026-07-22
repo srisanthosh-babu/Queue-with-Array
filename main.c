@@ -19,7 +19,7 @@ int main(){
     displayQueue(queue);
     dequeue(queue);
     displayQueue(queue);
-    deleteQueue(&queue);
+    deleteQueue(queue);
     
     return 0;
 
