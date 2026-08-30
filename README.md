@@ -24,6 +24,22 @@ Use a C compiler such as `gcc`:
 gcc main.c Queue.c -o queue
 ```
 
+## Structure Diagram
+
+The following block diagram shows the high-level structure and relationships of the implementation:
+
+```mermaid
+flowchart TB
+	A[main.c] -->|calls| B[Queue API in header.h]
+	B -->|implemented by| C[Queue.c]
+	C -->|uses| D[Array buffer]
+	C -->|maintains| E[front, rear, size]
+	style D fill:#f9f,stroke:#333,stroke-width:1px
+	style E fill:#ff9,stroke:#333,stroke-width:1px
+```
+
+This diagram implies the flow: `main.c` uses the Queue API from `header.h`, which is implemented in `Queue.c`. The implementation stores elements in an internal array buffer and maintains `front`, `rear`, and `size` indices.
+
 ## Run
 
 ```bash
